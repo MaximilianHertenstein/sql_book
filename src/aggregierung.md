@@ -1,6 +1,9 @@
 
 # Aggregierungen
 
+<details>
+<summary>Datenbank vorbereiten</summary>
+
 ```sql
 CREATE TABLE fahrraeder (
     fahrradNr        int NOT NULL,
@@ -9,12 +12,7 @@ CREATE TABLE fahrraeder (
     fahrradartNr     int,
     PRIMARY KEY (fahrradNr)
 );
-```
 
-<codapi-snippet engine="pglite" sandbox="postgres" editor="none" output-mode="table">
-</codapi-snippet>
-
-```sql
 INSERT INTO fahrraeder VALUES
 (1, 'Comus Einrad', 8.40, 5),
 (2, 'Panther Thedy', 9.45, 9),
@@ -28,6 +26,8 @@ INSERT INTO fahrraeder VALUES
 
 <codapi-snippet engine="pglite" sandbox="postgres" editor="none" output-mode="table">
 </codapi-snippet>
+
+</details>
 
 ## Aggregierungsfunktionen
 
@@ -103,5 +103,4 @@ Die folgende Grafik zeigt den Datenfluss bei Abfragen mit  Aggregierung.
 
 
 ![](SQL-SELECT-AGGR.jpg)
-
 

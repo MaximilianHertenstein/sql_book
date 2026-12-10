@@ -1,4 +1,8 @@
 # Duplikate entfernen und sortieren
+
+<details>
+<summary>Datenbank vorbereiten</summary>
+
 ```sql
 CREATE TABLE kunden (
     kundenNr   int NOT NULL,
@@ -7,12 +11,7 @@ CREATE TABLE kunden (
     geschlecht varchar(1),
     PRIMARY KEY (kundenNr)
 );
-```
 
-<codapi-snippet engine="pglite" sandbox="postgres" editor="none" output-mode="table">
-</codapi-snippet>
-
-```sql
 INSERT INTO kunden VALUES
 (232, 'Schneider', 'Heinrich', 'm'),
 (233, 'Schlauch', 'Franz', 'm'),
@@ -25,6 +24,7 @@ INSERT INTO kunden VALUES
 <codapi-snippet engine="pglite" sandbox="postgres" editor="none" output-mode="table">
 </codapi-snippet>
 
+</details>
 
 ## Doppelte Ergebnisse entfernen
 
@@ -76,5 +76,4 @@ ORDER BY name DESC, vorname ASC;
 ```
 <codapi-snippet engine="pglite" sandbox="postgres" editor="none" output-mode="table">
 </codapi-snippet>
-
 

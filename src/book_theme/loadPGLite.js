@@ -8,7 +8,8 @@ window.codapi.engines.pglite = {
       const db = await dbReady;
       const sql = files?.[""] ?? "";
 
-      const { fields, rows } = await db.query(sql, [], { rowMode: "array" });
+      const results = await db.exec(sql, { rowMode: "array" });
+      const { fields, rows } = results.at(-1) ?? { fields: [], rows: [] };
 
       const seen = {};
       const headers = fields.map(f => {

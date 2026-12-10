@@ -3,8 +3,11 @@
 SQL ist eine Abfragesprache für Datenbanken. Dafür steht der volle Name
 *Structured Query Language*.
 
-Für die Abfragen brauchst du eine Datenbank.
-Deshalb baut jedes Kapitel die Datenbank zu Beginn neu auf.
+Klappe „Datenbank vorbereiten“ auf und klicke auf „Run“, bevor du die
+Abfragen ausprobierst. Damit legst du die Tabellen an und fügst die Beispieldaten ein.
+
+<details>
+<summary>Datenbank vorbereiten</summary>
 
 ```sql
 CREATE TABLE fahrradarten (
@@ -12,12 +15,7 @@ CREATE TABLE fahrradarten (
     bezeichnung      varchar(50),
     PRIMARY KEY (fahrradartNr)
 );
-```
 
-<codapi-snippet engine="pglite" sandbox="postgres" editor="none" output-mode="table">
-</codapi-snippet>
-
-```sql
 INSERT INTO fahrradarten VALUES
 (1, 'Mountain-Bike'),
 (2, 'Cross-Bike'),
@@ -33,12 +31,7 @@ INSERT INTO fahrradarten VALUES
 (12, 'Damen City-Bike'),
 (13, 'Herren City-Bike'),
 (14, 'Kinderanhänger');
-```
 
-<codapi-snippet engine="pglite" sandbox="postgres" editor="none" output-mode="table">
-</codapi-snippet>
-
-```sql
 CREATE TABLE fahrraeder (
     fahrradNr        int NOT NULL,
     bezeichnung      varchar(50),
@@ -47,12 +40,7 @@ CREATE TABLE fahrraeder (
     PRIMARY KEY (fahrradNr),
     FOREIGN KEY (fahrradartNr) REFERENCES fahrradarten (fahrradartNr)
 );
-```
 
-<codapi-snippet engine="pglite" sandbox="postgres" editor="none" output-mode="table">
-</codapi-snippet>
-
-```sql
 INSERT INTO fahrraeder VALUES
 (1, 'Comus Einrad', 8.40, 5),
 (2, 'Panther Thedy', 9.45, 9),
@@ -62,12 +50,7 @@ INSERT INTO fahrraeder VALUES
 (6, 'Scott Aspect 50', 19.95, 1),
 (7, 'Yazoo FSV-3.6N', 17.85, 10),
 (8, 'Comus Einrad XM', 8.40, 5);
-```
 
-<codapi-snippet engine="pglite" sandbox="postgres" editor="none" output-mode="table">
-</codapi-snippet>
-
-```sql
 CREATE TABLE kunden (
     kundenNr   int NOT NULL,
     name       varchar(30),
@@ -75,12 +58,7 @@ CREATE TABLE kunden (
     geschlecht varchar(1),
     PRIMARY KEY (kundenNr)
 );
-```
 
-<codapi-snippet engine="pglite" sandbox="postgres" editor="none" output-mode="table">
-</codapi-snippet>
-
-```sql
 INSERT INTO kunden VALUES
 (232, 'Schneider', 'Heinrich', 'm'),
 (233, 'Schlauch', 'Franz', 'm'),
@@ -93,7 +71,7 @@ INSERT INTO kunden VALUES
 <codapi-snippet engine="pglite" sandbox="postgres" editor="none" output-mode="table">
 </codapi-snippet>
 
-
+</details>
 
 Um schnell zu sehen, wie eine Datenbank aufgebaut ist, nutzt du
 Diagramme. Darin stehen alle Tabellen mit Spalten, aber ohne Datensätze. Jedes Rechteck ist eine
@@ -201,4 +179,3 @@ SQL berechnet sie für jede übrige Zeile.
 Das Ergebnis ist die Ergebnistabelle.
 
 ![](SQL-SELECT.jpg)
-

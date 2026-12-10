@@ -1,17 +1,15 @@
 # Abfragen über mehrere Tabellen
 
+<details>
+<summary>Datenbank vorbereiten</summary>
+
 ```sql
 CREATE TABLE fahrradarten (
     fahrradartNr     int NOT NULL,
     bezeichnung      varchar(50),
     PRIMARY KEY (fahrradartNr)
 );
-```
 
-<codapi-snippet engine="pglite" sandbox="postgres" editor="none" output-mode="table">
-</codapi-snippet>
-
-```sql
 INSERT INTO fahrradarten VALUES
 (1, 'Mountain-Bike'),
 (2, 'Cross-Bike'),
@@ -27,12 +25,7 @@ INSERT INTO fahrradarten VALUES
 (12, 'Damen City-Bike'),
 (13, 'Herren City-Bike'),
 (14, 'Kinderanhänger');
-```
 
-<codapi-snippet engine="pglite" sandbox="postgres" editor="none" output-mode="table">
-</codapi-snippet>
-
-```sql
 CREATE TABLE fahrraeder (
     fahrradNr        int NOT NULL,
     bezeichnung      varchar(50),
@@ -41,12 +34,7 @@ CREATE TABLE fahrraeder (
     PRIMARY KEY (fahrradNr),
     FOREIGN KEY (fahrradartNr) REFERENCES fahrradarten (fahrradartNr)
 );
-```
 
-<codapi-snippet engine="pglite" sandbox="postgres" editor="none" output-mode="table">
-</codapi-snippet>
-
-```sql
 INSERT INTO fahrraeder VALUES
 (1, 'Comus Einrad', 8.40, 5),
 (2, 'Panther Thedy', 9.45, 9),
@@ -61,6 +49,7 @@ INSERT INTO fahrraeder VALUES
 <codapi-snippet engine="pglite" sandbox="postgres" editor="none" output-mode="table">
 </codapi-snippet>
 
+</details>
 
 ## Primär- und Fremdschlüssel
 
