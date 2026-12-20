@@ -1,28 +1,5 @@
-{{!-- <link rel="stylesheet" href="https://unpkg.com/@antonz/codapi@0.20.0/dist/snippet.css" /> --}}
-<script src="https://unpkg.com/@antonz/runno@0.6.1/dist/runno.js"></script>
-<script src="https://unpkg.com/@antonz/codapi@0.20.0/dist/engine/wasi.js"></script>
-<script src="https://unpkg.com/@antonz/codapi@0.20.0/dist/snippet.js"></script>
-<script>
-  document.addEventListener('keydown', function (e) {
-    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) {
-      return;
-    }
-
-    if (e.key !== 's' && e.key !== '/') {
-      return;
-    }
-
-    const target = e.target;
-    if (!(target instanceof Element)) {
-      return;
-    }
-
-    const isEditable = target.isContentEditable ||
-      target.matches('input, textarea, [contenteditable=""], [contenteditable="true"]');
-    const isCodeContext = !!target.closest('codapi-snippet, .codapi, .cm-editor, .cm-content, pre, code');
-
-    if (isEditable || isCodeContext) {
-      e.stopImmediatePropagation();
-    }
-  }, true);
-</script>
+{{!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@antonz/codapi@0.20.1/dist/snippet.css" /> --}}
+<script src="https://cdn.jsdelivr.net/npm/@antonz/runno@0.6.1/dist/runno.js"></script>
+{{!-- Der Standardpfad von Codapi zeigt auf unpkg.com; das Buch nutzt jsDelivr. --}}
+<script src="https://cdn.jsdelivr.net/npm/@antonz/codapi@0.20.1/dist/engine/wasi.js?path=https://cdn.jsdelivr.net/npm/@antonz/sqlite-wasi@3.44.2/dist"></script>
+<script src="https://cdn.jsdelivr.net/npm/@antonz/codapi@0.20.1/dist/snippet.js"></script>

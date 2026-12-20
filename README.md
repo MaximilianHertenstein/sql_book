@@ -9,22 +9,22 @@ An interactive SQL book built with [mdBook](https://rust-lang.github.io/mdBook/)
 ## Tooling
 
 This project uses:
-- **mdBook v0.5.3** — builds the book
+- **mdBook v0.5.4** — builds the book
 - **mdbook-quiz v0.5.0** — interactive quiz support
 
 ## Important: Version Compatibility
 
-`mdbook-quiz v0.4.0` is currently compatible with mdBook `0.4.x` (not `0.5.x`). See [mdbook-quiz issue #61](https://github.com/cognitive-engineering-lab/mdbook-quiz/issues/61).
+`mdbook-quiz v0.5.0` is required for mdBook `0.5.x`; older `v0.4.0` releases do not support `0.5.x`. See [mdbook-quiz issue #61](https://github.com/cognitive-engineering-lab/mdbook-quiz/issues/61).
 
 ### Install dependencies
 
 Install the required CLI tools with Cargo:
 
 ```bash
-# Install mdBook v0.4.x
-cargo install mdbook --version 0.5.3 --locked
+# Install mdBook v0.5.4
+cargo install mdbook --version 0.5.4 --locked
 
-# Install mdbook-quiz v0.4.0
+# Install mdbook-quiz v0.5.0
 cargo install mdbook-quiz --version 0.5.0 --locked
 
 

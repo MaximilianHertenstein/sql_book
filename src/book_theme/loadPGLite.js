@@ -1,21 +1,25 @@
-const dbReady = import("https://cdn.jsdelivr.net/npm/@electric-sql/pglite@0.5.1/dist/index.js")
-  .then(m => new m.PGlite());
+let dbPromise;
+const getDb = () => dbPromise ??=
+  import("https://cdn.jsdelivr.net/npm/@electric-sql/pglite@0.6.3/dist/index.js")
+    .then(m => new m.PGlite())
+    .catch(e => { dbPromise = undefined; throw e; });
 
 (window.codapi ??= {}).engines ??= {};
 window.codapi.engines.pglite = {
   exec: async ({ files } = {}) => {
     try {
-      const db = await dbReady;
+      const db = await getDb();
       const sql = files?.[""] ?? "";
 
       const results = await db.exec(sql, { rowMode: "array" });
       const { fields, rows } = results.at(-1) ?? { fields: [], rows: [] };
 
-      const seen = {};
-      const headers = fields.map(f => {
-        const count = seen[f.name] ?? 0;
-        seen[f.name] = count + 1;
-        return count === 0 ? f.name : `${f.name}_${count}`;
+      const seen = new Set();
+      const headers = fields.map(({ name }) => {
+        let header = name;
+        for (let i = 1; seen.has(header); i++) header = `${name}_${i}`;
+        seen.add(header);
+        return header;
       });
 
       const stdout = rows.map(row =>

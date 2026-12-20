@@ -6,7 +6,7 @@ src = "src"
 
 [output.html]
 theme = "src/book_theme"
-additional-js = ["src/book_theme/loadPGLite.js"]
+additional-js = ["src/book_theme/keyboard-guard.js", "src/book_theme/loadPGLite.js"]
 
 additional-css = [ "src/book_theme/codapi-snippet.css"]
 mathjax-support = true
