@@ -64,7 +64,7 @@ Wenn ein Spaltentitel Leerzeichen enthält, setzt du ihn in Backticks.
 ```sql
 SELECT 5 AS `side length`, 5 * 5 AS area;
 ```
-<codapi-snippet engine="wasi" sandbox="sqlite">
+<codapi-snippet engine="wasi" sandbox="sqlite" editor="none">
 </codapi-snippet>
 
 
@@ -287,7 +287,7 @@ Mit `YEAR`, `MONTH` und `DAY` holst du Jahr, Monat oder Tag als Zahl.
 ```sql
 SELECT YEAR('1949-09-23'), MONTH('1949-09-23'), DAY('1949-09-23');
 ```
-<codapi-snippet  sandbox="mysql">
+<codapi-snippet engine="pglite" sandbox="postgres" editor="none" output-mode="table">
 </codapi-snippet>
 
 Mit `CURDATE()` bekommst du das aktuelle Datum im gleichen Format.
@@ -295,5 +295,5 @@ Mit `CURDATE()` bekommst du das aktuelle Datum im gleichen Format.
 ```sql
 SELECT CURDATE();
 ```
-<codapi-snippet  sandbox="mysql">
+<codapi-snippet engine="pglite" sandbox="postgres" editor="none" output-mode="table">
 </codapi-snippet>

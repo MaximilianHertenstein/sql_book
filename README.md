@@ -33,7 +33,7 @@ cargo install mdbook-quiz --version 0.5.0 --locked
 ## Features
 
 - **Interactive SQL snippets** — Run PostgreSQL queries directly in the browser (no server required).
-- **Multiple engines** — Supports PGlite (Postgres), SQLite (via WASI), and MySQL sandbox environments.
+- **Multiple engines** — Supports PGlite (Postgres) and SQLite (via WASI). `loadPGLite.js` adds the MySQL functions `YEAR`, `MONTH`, `DAY` and `CURDATE`.
 - **Quiz support** — Uses `mdbook-quiz` for interactive learning exercises.
 
 ## Writing Style (Klasse 12/13)
@@ -57,6 +57,10 @@ mdbook build
 ```
 
 The generated site is written to `book/`.
+
+## Test
+
+`mdbook build && node tests/browser.mjs` runs the snippets in Firefox (Node 22 or newer). GitHub runs it on every push.
 
 ## Serve locally
 

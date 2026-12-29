@@ -4,6 +4,8 @@
 <summary>Datenbank vorbereiten</summary>
 
 ```sql
+DROP TABLE IF EXISTS kunden;
+
 CREATE TABLE kunden (
     kundenNr   int NOT NULL,
     name       varchar(30),

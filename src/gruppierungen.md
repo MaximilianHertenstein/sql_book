@@ -4,6 +4,8 @@
 <summary>Datenbank vorbereiten</summary>
 
 ```sql
+DROP TABLE IF EXISTS fahrraeder;
+
 CREATE TABLE fahrraeder (
     fahrradNr        int NOT NULL,
     bezeichnung      varchar(50),

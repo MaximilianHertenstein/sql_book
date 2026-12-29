@@ -10,6 +10,8 @@ Abfragen ausprobierst. Damit legst du die Tabellen an und fügst die Beispieldat
 <summary>Datenbank vorbereiten</summary>
 
 ```sql
+DROP TABLE IF EXISTS fahrradarten, fahrraeder, kunden;
+
 CREATE TABLE fahrradarten (
     fahrradartNr     int NOT NULL,
     bezeichnung      varchar(50),
