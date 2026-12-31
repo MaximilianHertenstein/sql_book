@@ -25,6 +25,18 @@ await testBook(async ({ open, inPage, until }) => {
   await run(0, /^failed: .*syntax error/, 'SELEC 1;');
   await until(/^true$/, () => [...document.querySelectorAll('codapi-snippet')].every((e) => e.snippet.el.isContentEditable));
 
+  await open('crud.html');
+  await run(0, /^succeded: $/);
+  await run(1, /^succeded: $/);
+  await run(2, /^succeded: fachpunkteDeutsch9$/);
+  await run(3, /^succeded: $/);
+  await run(4, /^succeded: $/);
+  await run(5, /^succeded: idfachpunkte1Englisch132Deutsch103Sport14$/);
+  await run(6, /^succeded: $/);
+  await run(7, /^succeded: idfachpunkte1Englisch132Deutsch10$/);
+  await run(0, /^succeded: $/); // Vorbereiten geht auch ein zweites Mal.
+  await run(8, /1[^]*Mathe[^]*12[^]*2[^]*Deutsch[^]*9/); // SQLite
+
   await open('gruppierungen.html');
   await run(1, /^failed: .*does not exist/);
   await run(0, /^succeded: $/);

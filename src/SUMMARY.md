@@ -14,3 +14,4 @@
 - [Quiz](./aggregierung_quiz.md)
 - [Gruppierung und Filtern von Gruppen](./gruppierungen.md)
 - [Quiz](./gruppierungen_quiz.md)
+- [CRUD: Daten einfügen, lesen, ändern und löschen](./crud.md)
